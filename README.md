@@ -1,58 +1,57 @@
-# Portfolio
+# Subrat Ojha - Portfolio
 
-A cinematic portfolio starter built with Next.js. The first viewport is a
-procedurally drawn, top-down city plaza that pushes in on a developer at a
-laptop — gold on ink, Newsreader + Figtree.
+A personal portfolio for Subrat Ojha, a software developer in Hyderabad who
+builds backend systems and AI-powered applications.
 
-The résumé-driven content was intentionally removed. The project is now a
-clean shell: add your own copy, sections and links on top of it.
+## Stack
+
+- Next.js 16 (App Router, Turbopack)
+- Tailwind CSS v4
+- TypeScript
+- Motion
+- Netlify for deployment
 
 ## Run
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build
+npm run dev
 ```
 
-## Structure
-
-```
-app/
-  layout.tsx          fonts, metadata, viewport
-  page.tsx            renders the intro
-  globals.css         theme tokens, hero choreography
-components/
-  cinematic-hero.tsx  identity, controls, photo, text reveal
-lib/
-  city-scene.ts       the canvas engine (city, crowd, camera, zoom)
-```
-
-## Details
-
-- The scene has **no image or video assets**. Everything is drawn per frame;
-  `prefers-reduced-motion` renders one static final frame instead.
-- The optional photo is downscaled and stored in `localStorage` under
-  `portfolio:portrait`; it never leaves the browser. It is drawn as the
-  developer's portrait once the camera is close.
-- Identity copy lives in the `IDENTITY` and `HEADLINE` constants at the top of
-  `components/cinematic-hero.tsx`.
-- No animation library: the hero reveal is CSS driven by the scene's
-  `onText` callback.
-
-## Deploy (Netlify)
-
-The repo is set up for zero-config Netlify deploys:
-
-1. Netlify → **Add new site → Import an existing project** → pick the repo.
-2. Netlify reads `netlify.toml`: build `npm run build`, publish `.next`,
-   Node 22 (also pinned in `.nvmrc`).
-
-The OpenNext adapter (`@netlify/plugin-nextjs`) is installed and updated by
-Netlify automatically — deliberately not pinned in `package.json`.
-
-CLI alternative:
+Open http://localhost:3000.
 
 ```bash
-npx netlify-cli deploy --build --prod
+npm run build
+npm run start
 ```
+
+## Content
+
+All content is typed configuration:
+
+- `config/site-client.ts` - name, email, location, social links, footer
+- `config/hero.ts` - hero headline and intro
+- `config/projects.ts` - project list and case-study copy
+- `config/skills.ts` - stack groups
+- `config/socials.ts` - GitHub, LinkedIn, LeetCode, email, résumé
+- `config/experience.ts` - work history and education
+
+The résumé is served from `public/Subrat_Ojha_Resume.pdf` and has a dedicated
+page at `/resume`.
+
+Project covers live in `public/projects/`.
+
+## Deploy
+
+The repo is set up for Netlify:
+
+1. Import the repo in Netlify.
+2. Netlify reads `netlify.toml`, runs `npm run build`, and uses the Next.js
+   adapter.
+3. Node 22 is pinned in `.nvmrc`.
+
+Update `siteUrl` in `config/site-client.ts` after the final domain is known.
+
+## License
+
+MIT. See `LICENSE`.

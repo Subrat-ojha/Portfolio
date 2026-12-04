@@ -1,58 +1,189 @@
-import type { Metadata, Viewport } from "next";
-import { Figtree, Geist_Mono, Newsreader } from "next/font/google";
+import { BottomNav } from "@/components/landing/bottom-nav";
+import { BackToTop } from "@/components/shared/back-to-top";
+import { FrameGutters } from "@/components/shared/frame-gutters";
+import { SiteHeader } from "@/components/shared/site-header";
+import { ThemeProvider } from "@/components/shared/theme-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { socialsConfig } from "@/config/socials";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+import { Metadata, Viewport } from "next";
+import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-figtree",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "A cinematic portfolio built with Next.js.",
-  openGraph: {
-    title: "Portfolio",
-    description: "A cinematic portfolio built with Next.js.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Portfolio",
-    description: "A cinematic portfolio built with Next.js.",
-  },
-};
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070912",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+  ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const DmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.meta.url),
+  title: {
+    default: siteConfig.meta.title,
+    template: siteConfig.meta.titleTemplate,
+  },
+  description: siteConfig.meta.description,
+  keywords: siteConfig.meta.keywords,
+  authors: siteConfig.meta.authors,
+  creator: siteConfig.meta.creator,
+  publisher: siteConfig.meta.publisher,
+  classification: siteConfig.meta.classification,
+  category: siteConfig.meta.category,
+  alternates: {
+    canonical: siteConfig.meta.url,
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.meta.locale,
+    url: siteConfig.meta.url,
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
+    siteName: siteConfig.meta.shortTitle,
+    images: [siteConfig.meta.ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.meta.title,
+    description: siteConfig.meta.description,
+    images: [siteConfig.meta.ogImage.url],
+  },
+  icons: {
+    icon: siteConfig.meta.icon,
+    shortcut: siteConfig.meta.icon,
+    apple: siteConfig.meta.appleIcon,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: siteConfig.meta.googleVerification || undefined,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.meta.url}/#website`,
+      url: siteConfig.meta.url,
+      name: siteConfig.meta.title,
+      description: siteConfig.meta.description,
+      publisher: {
+        "@id": `${siteConfig.meta.url}/#person`,
+      },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.meta.url}/#person`,
+      name: siteConfig.personal.fullName,
+      url: siteConfig.meta.url,
+      jobTitle: "Software Developer",
+      description: siteConfig.meta.description,
+      knowsAbout: [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "PostgreSQL",
+        "Redis",
+        "REST APIs",
+        "Spring AI",
+        "LangChain4j",
+      ],
+      sameAs: socialsConfig.flatMap((profile) =>
+        profile.enabled !== false &&
+        profile.action === "external" &&
+        profile.href?.startsWith("http")
+          ? [profile.href]
+          : [],
+      ),
+      image: `${siteConfig.meta.url}/images/avatar.svg`,
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
+      className={cn(
+        "bg-background font-sans",
+        DmSans.variable,
+        instrumentSerif.variable,
+      )}
       suppressHydrationWarning
-      className={`${newsreader.variable} ${figtree.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className={`${geistMono.variable} antialiased`}>
+        <noscript>
+          <style>{`.no-js-visible { opacity: 1 !important; transform: none !important; filter: none !important; stroke-dashoffset: 0 !important; stroke-dasharray: none !important; }`}</style>
+        </noscript>
+        <ThemeProvider>
+          <TooltipProvider>
+            <div data-site-chrome="" className="contents">
+              <SiteHeader />
+              <FrameGutters />
+            </div>
+            <div
+              data-site-frame=""
+              className="relative mx-auto w-full max-w-[var(--frame-max-w)]"
+            >
+              <div
+                data-site-surface=""
+                className="relative w-full border-x bg-muted/20"
+              >
+                {children}
+              </div>
+              <div data-site-chrome="" className="contents">
+                <BottomNav />
+                <BackToTop />
+              </div>
+            </div>
+          </TooltipProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

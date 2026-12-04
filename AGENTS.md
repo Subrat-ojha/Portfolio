@@ -10,10 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project conventions
 
-- **After every change, commit and push to `origin/master`.** The owner asked
-  for this explicitly; do it without being reminded.
-- Deploy target is **Netlify**: `netlify.toml` sets the build, `.nvmrc` pins
-  Node 22, and the OpenNext adapter is auto-installed (do not pin it).
-- Keep the intro scene dependency-free: plain canvas, no image or video assets.
-- The project is intentionally content-free. Add new copy and sections when
-  requested; do not reintroduce the removed résumé content.
+- **Ask before pushing.** Commit only after the work is verified, and ask the
+  owner before running `git push`.
+- Deploy target is **Netlify**. `netlify.toml` sets the build, and `.nvmrc`
+  pins Node 22.
+- All content lives in `config/`. Keep components free of one-off copy.
+- UI copy uses sentence case, and no em dashes.
+- The résumé lives at `public/Subrat_Ojha_Resume.pdf` and is linked from
+  `config/socials.ts`.

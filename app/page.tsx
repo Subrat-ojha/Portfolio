@@ -1,9 +1,85 @@
-import { CinematicHero } from "@/components/cinematic-hero";
+import { About } from "@/components/landing/about";
+import { CTA } from "@/components/landing/cta";
+import { Experience } from "@/components/landing/experience";
+import { Footer } from "@/components/landing/footer";
+import { Hero } from "@/components/landing/hero";
+import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
+import { ProfileBanner } from "@/components/landing/profile-banner";
+import { Skills } from "@/components/landing/skills";
+import Social from "@/components/landing/social";
+import { HomeSectionRail } from "@/components/landing/home-section-rail";
+import { projectsConfig, projectsSectionConfig } from "@/config/projects";
+import type { ProjectExplorerItem } from "@/components/project-explorer";
+
+const explorerProjects: ProjectExplorerItem[] = projectsConfig.map(
+  (project) => ({
+    id: project.id,
+    title: project.title,
+    subtitle: project.tagline,
+    year: project.year,
+    description: project.description,
+    category: project.category,
+    liveUrl: project.liveUrl,
+    githubUrl: project.githubUrl,
+    image: project.image,
+    imageAlt: project.imageAlt,
+    enabled: project.enabled,
+    order: project.order,
+  }),
+);
+
+const sections = [
+  { id: "hero", label: "Top" },
+  { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Stack" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+  { id: "socials", label: "Elsewhere" },
+];
 
 export default function Home() {
   return (
-    <main id="main-content">
-      <CinematicHero />
-    </main>
+    <>
+      <main
+        id="main-content"
+        className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip border-x bg-background pt-0 xl:overflow-x-visible"
+      >
+        <div id="hero" className="bg-background scroll-mt-20">
+          <ProfileBanner />
+          <Hero />
+        </div>
+
+        <div id="projects" className="relative bg-background scroll-mt-20">
+          <HomeProjectExplorer
+            projects={explorerProjects}
+            title={projectsSectionConfig.title}
+          />
+        </div>
+
+        <div id="experience" className="relative bg-background scroll-mt-20">
+          <Experience />
+        </div>
+
+        <div id="skills" className="relative bg-background scroll-mt-20">
+          <Skills />
+        </div>
+
+        <div id="about" className="relative bg-background scroll-mt-20">
+          <About />
+        </div>
+
+        <div id="contact" className="relative bg-background scroll-mt-20">
+          <CTA />
+        </div>
+
+        <div id="socials" className="relative bg-background scroll-mt-20">
+          <Social />
+        </div>
+      </main>
+
+      <Footer />
+      <HomeSectionRail items={sections} />
+    </>
   );
 }

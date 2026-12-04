@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1117"/>
+      <stop offset="1" stop-color="#161f2a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#7ee0b8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7ee0b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M80 0v750M160 0v750M240 0v750M320 0v750M400 0v750M480 0v750M560 0v750M640 0v750M720 0v750M800 0v750M880 0v750M960 0v750M1040 0v750M1120 0v750"/>
+    <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200M0 640h1200M0 720h1200"/>
+  </g>
+  <rect x="80" y="86" width="168" height="34" rx="17" fill="#7ee0b8" fill-opacity="0.16" stroke="#7ee0b8" stroke-opacity="0.5"/>
+  <text x="164" y="109" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="4" fill="#7ee0b8">CASE STUDY 02</text>
+  <circle cx="1040" cy="150" r="86" fill="none" stroke="#7ee0b8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="1040" cy="150" r="48" fill="#7ee0b8" fill-opacity="0.12"/>
+  <circle cx="1040" cy="150" r="7" fill="#7ee0b8"/>
+  <text x="80" y="500" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="700" fill="#f6f8fb" letter-spacing="-3">ShipCommerce</text>
+  <text x="82" y="566" font-family="Inter, Arial, sans-serif" font-size="28" fill="#b9c4d0">Commerce backend, 19 modules</text>
+  <rect x="80" y="640" width="1040" height="1" fill="#ffffff" fill-opacity="0.12"/>
+  <text x="80" y="692" font-family="Inter, Arial, sans-serif" font-size="18" fill="#8f9aa8" letter-spacing="2">SUBRAT OJHA / SOFTWARE DEVELOPER</text>
+</svg>
