@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 260" width="50" height="260">
+  <rect width="50" height="260" fill="#173a5e"/>
+  <rect x="0" y="0" width="50" height="260" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="0" y="0" width="6" height="260" fill="#5aa9ff" fill-opacity="0.55"/>
+  <text transform="translate(34 244) rotate(-90)" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="1" fill="#f6f8fb">DDIA</text>
+</svg>

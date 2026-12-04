@@ -1,4 +1,5 @@
 import { About } from "@/components/landing/about";
+import { Bookshelf } from "@/components/landing/bookshelf";
 import { CTA } from "@/components/landing/cta";
 import { Experience } from "@/components/landing/experience";
 import { Footer } from "@/components/landing/footer";
@@ -8,6 +9,7 @@ import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
+import { getEnabledBooks } from "@/config/books";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
 
@@ -34,6 +36,7 @@ const sections = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Stack" },
   { id: "about", label: "About" },
+  { id: "bookshelf", label: "Books" },
   { id: "contact", label: "Contact" },
   { id: "socials", label: "Elsewhere" },
 ];
@@ -67,6 +70,10 @@ export default function Home() {
 
         <div id="about" className="relative bg-background scroll-mt-20">
           <About />
+        </div>
+
+        <div id="bookshelf" className="relative bg-background scroll-mt-20">
+          <Bookshelf books={getEnabledBooks()} />
         </div>
 
         <div id="contact" className="relative bg-background scroll-mt-20">

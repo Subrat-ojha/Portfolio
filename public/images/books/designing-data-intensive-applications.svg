@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" width="1000" height="1500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#173a5e"/>
+      <stop offset="1" stop-color="#0b1016"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1500" fill="url(#g)"/>
+  <rect x="42" y="42" width="916" height="1416" fill="none" stroke="#5aa9ff" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="790" cy="250" r="170" fill="none" stroke="#5aa9ff" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="790" cy="250" r="110" fill="#5aa9ff" fill-opacity="0.12"/>
+  <text x="90" y="150" font-family="Inter, Arial, sans-serif" font-size="24" letter-spacing="10" fill="#5aa9ff">READING</text>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#f6f8fb">
+    <text x="90" y="554" font-size="78" font-weight="700">Designing</text>
+    <text x="90" y="636" font-size="78" font-weight="700">Data-Intensive</text>
+    <text x="90" y="718" font-size="78" font-weight="700">Applications</text>
+  </g>
+  <rect x="90" y="1110" width="120" height="3" fill="#5aa9ff"/>
+  <text x="90" y="1165" font-family="Inter, Arial, sans-serif" font-size="38" fill="#c7d3df">Martin Kleppmann</text>
+  <text x="90" y="1390" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="6" fill="#5aa9ff" fill-opacity="0.8">SUBRAT OJHA</text>
+</svg>
