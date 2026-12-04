@@ -3,6 +3,8 @@
 A personal portfolio for Subrat Ojha, a software developer in Hyderabad who
 builds backend systems and AI-powered applications.
 
+Live: https://subratojha.netlify.app
+
 ## Stack
 
 - Next.js 16 (App Router, Turbopack)
@@ -54,7 +56,7 @@ The repo is set up for Netlify:
    adapter.
 3. Node 22 is pinned in `.nvmrc`.
 
-Update `siteUrl` in `config/site-client.ts` after the final domain is known.
+`siteUrl` in `config/site-client.ts` is set to the production domain.
 
 ## License
 

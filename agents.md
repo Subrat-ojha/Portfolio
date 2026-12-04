@@ -16,6 +16,7 @@ A portfolio for Subrat Ojha, a software developer in Hyderabad. The site is
 built with Subrat's projects, experience, and voice.
 
 - Local: http://localhost:3000
+- Production: https://subratojha.netlify.app
 - Deploy: Netlify from the main branch
 - Résumé: `public/Subrat_Ojha_Resume.pdf`
 

@@ -5,7 +5,7 @@ import type {
   SourceColophonConfig,
 } from "@/config/types";
 
-export const siteUrl = "https://subrat-ojha.netlify.app";
+export const siteUrl = "https://subratojha.netlify.app";
 
 export const personalClientConfig: PersonalInfo = {
   fullName: "Subrat Ojha",
