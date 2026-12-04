@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Geist_Mono, Newsreader } from "next/font/google";
-import { profile } from "@/config/content";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -25,18 +24,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: profile.tagline,
-  authors: [{ name: profile.name }],
+  title: "Portfolio",
+  description: "A cinematic portfolio built with Next.js.",
   openGraph: {
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.tagline,
+    title: "Portfolio",
+    description: "A cinematic portfolio built with Next.js.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.tagline,
+    title: "Portfolio",
+    description: "A cinematic portfolio built with Next.js.",
   },
 };
 
@@ -44,20 +42,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efe6d4" },
-    { media: "(prefers-color-scheme: dark)", color: "#070912" },
-  ],
+  themeColor: "#070912",
 };
-
-const themeScript = `
-(function(){
-  try {
-    var saved = localStorage.getItem('so:theme');
-    if (saved === 'daylight') document.documentElement.classList.add('daylight');
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -66,15 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${newsreader.variable} ${figtree.variable} ${geistMono.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>
-        <noscript>
-          <style>{`[data-reveal],.word-reveal .wr,.sec-item,.chip-anim,.bullet-line,.section-rule,.section-topline,.mail-link{opacity:1!important;transform:none!important;filter:none!important}.chapter-ghost{opacity:.22!important;transform:none!important}[data-section] .eyebrow::before{transform:scaleX(1)!important}`}</style>
-        </noscript>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
