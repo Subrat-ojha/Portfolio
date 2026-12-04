@@ -118,6 +118,7 @@ export const siteConfig: PortfolioConfig = {
     "bookshelf",
     "contact",
     "socials",
+    "github",
   ],
   sectionFlags: {
     socials: true,
@@ -129,7 +130,7 @@ export const siteConfig: PortfolioConfig = {
     experience: true,
     services: false,
     workflow: false,
-    github: false,
+    github: true,
     bookmarks: false,
     bookshelf: true,
     certifications: false,

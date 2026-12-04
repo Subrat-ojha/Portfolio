@@ -1,14 +1,18 @@
+import { Suspense } from "react";
 import { About } from "@/components/landing/about";
 import { Bookshelf } from "@/components/landing/bookshelf";
 import { CTA } from "@/components/landing/cta";
 import { Experience } from "@/components/landing/experience";
 import { Footer } from "@/components/landing/footer";
+import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
 import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
+import { LabTeaser } from "@/components/landing/lab-teaser";
 import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
+import { GitSkeleton } from "@/components/skeletons/github-skeleton";
 import { getEnabledBooks } from "@/config/books";
 import { projectsConfig, projectsSectionConfig } from "@/config/projects";
 import type { ProjectExplorerItem } from "@/components/project-explorer";
@@ -37,8 +41,10 @@ const sections = [
   { id: "skills", label: "Stack" },
   { id: "about", label: "About" },
   { id: "bookshelf", label: "Books" },
+  { id: "lab", label: "Lab" },
   { id: "contact", label: "Contact" },
   { id: "socials", label: "Elsewhere" },
+  { id: "github", label: "GitHub" },
 ];
 
 export default function Home() {
@@ -76,12 +82,22 @@ export default function Home() {
           <Bookshelf books={getEnabledBooks()} />
         </div>
 
+        <div id="lab" className="relative bg-background scroll-mt-20">
+          <LabTeaser />
+        </div>
+
         <div id="contact" className="relative bg-background scroll-mt-20">
           <CTA />
         </div>
 
         <div id="socials" className="relative bg-background scroll-mt-20">
           <Social />
+        </div>
+
+        <div id="github" className="relative bg-background scroll-mt-20">
+          <Suspense fallback={<GitSkeleton />}>
+            <GitHubSection />
+          </Suspense>
         </div>
       </main>
 
