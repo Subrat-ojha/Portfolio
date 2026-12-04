@@ -7,7 +7,8 @@ Standing context for this repository. Read it before the first edit.
 1. UI copy uses sentence case.
 2. No em dashes in UI copy or documentation. Use a comma, colon, or period.
 3. Keep edits scoped. Do not touch unrelated work.
-4. Ask before pushing to GitHub.
+4. Commit and push every verified change to GitHub automatically. Do not ask
+   for permission.
 
 ## What this is
 

@@ -10,8 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project conventions
 
-- **Ask before pushing.** Commit only after the work is verified, and ask the
-  owner before running `git push`.
+- **Commit and push every change automatically.** Do not ask for permission.
+  After every verified change, commit and push to `origin/master`.
 - Deploy target is **Netlify**. `netlify.toml` sets the build, and `.nvmrc`
   pins Node 22.
 - All content lives in `config/`. Keep components free of one-off copy.
