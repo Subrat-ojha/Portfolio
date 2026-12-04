@@ -728,3 +728,65 @@ code[data-theme*=" "] span,
 .skip-to-content:focus {
   top: 0;
 }
+
+/* ------------------------------------------------------- project accents */
+
+.sticker-filter {
+  filter: url(#portfolio-sticker);
+}
+
+.halftone-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 90%, transparent) 0.8px,
+    transparent 1.25px
+  );
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}
+
+.work-beam-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.work-beam-sweep {
+  position: absolute;
+  inset-block: 0;
+  left: -38%;
+  width: 38%;
+  pointer-events: none;
+  opacity: 0;
+  transform: skewX(-12deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--gold) 32%, transparent),
+    transparent
+  );
+}
+
+.work-beam-row:hover .work-beam-sweep,
+.work-beam-row:focus-visible .work-beam-sweep {
+  opacity: 0.9;
+  animation: work-beam-sweep 1.15s var(--ease);
+}
+
+@keyframes work-beam-sweep {
+  from {
+    transform: translateX(0) skewX(-12deg);
+  }
+  to {
+    transform: translateX(420%) skewX(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-beam-sweep {
+    display: none;
+  }
+}

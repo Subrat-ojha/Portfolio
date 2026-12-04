@@ -41,6 +41,10 @@ page at `/resume`.
 
 Project covers live in `public/projects/`.
 
+The `/lab` page showcases the standalone UI experiments in `public/lab/`,
+including the original card stream, SVG filters, ASCII effects, carousel, and
+canvas demos.
+
 ## Deploy
 
 The repo is set up for Netlify:

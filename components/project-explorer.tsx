@@ -248,8 +248,9 @@ function WorkRow({
             : undefined
         }
         onBlur={showHoverPreview ? onPreviewEnd : undefined}
-        className="group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
+        className="work-beam-row group micro-transition flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20"
       >
+        <span aria-hidden="true" className="work-beam-sweep" />
         <span className="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
           {subtitle ? (
             <>
@@ -665,6 +666,7 @@ export function ProjectExplorer({
                   <ImageIcon aria-hidden="true" className="size-8 stroke-[1.25]" />
                 </div>
               )}
+              <span aria-hidden="true" className="halftone-overlay" />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply dark:mix-blend-screen"

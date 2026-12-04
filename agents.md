@@ -58,6 +58,7 @@ Keep copy out of components when a config field already exists.
 - `/` - home
 - `/project/[id]` - project case studies
 - `/resume` - print-friendly résumé page
+- `/lab` - standalone UI experiment viewer
 - `/opengraph-image` - generated social card
 
 ## Notes

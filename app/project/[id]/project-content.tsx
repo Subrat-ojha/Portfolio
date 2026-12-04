@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { PaperFrame } from "@/components/shared/paper-frame";
+import { ProjectCarousel } from "@/components/landing/project-carousel";
 import { PortfolioSticker } from "@/components/shared/portfolio-sticker";
 import { projectsSectionConfig } from "@/config/projects";
 import type { Project } from "@/config/types";
@@ -14,7 +14,6 @@ import {
   handwriting,
 } from "@/components/shared/doodles";
 import { m, useReducedMotion, type Variants } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 
 const containerVariants: Variants = {
@@ -66,22 +65,7 @@ export function ProjectContent({ project }: { project: Project }) {
         </m.header>
 
         <m.div variants={itemVariants} className="pt-5">
-          <div className="w-full min-w-[12rem] max-w-[min(100%,calc((100dvh-30rem)*1.6))]">
-            <PaperFrame className="aspect-[16/10] w-full">
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="(min-width: 640px) 488px, 100vw"
-                className={cn(
-                  "object-cover object-top",
-                  project.imageTone === "light" &&
-                    "dark:[filter:invert(0.9)_hue-rotate(180deg)]",
-                )}
-                priority
-              />
-            </PaperFrame>
-          </div>
+          <ProjectCarousel project={project} />
         </m.div>
 
         <m.div variants={itemVariants} className="pt-5">
