@@ -1,5 +1,6 @@
 "use client";
 
+import { GlitchText } from "@/components/ui/glitch-text";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
@@ -254,9 +255,10 @@ function WorkRow({
         <span className="min-w-0 flex-1 truncate text-sm font-medium transition-colors group-hover:text-primary group-focus-visible:text-primary">
           {subtitle ? (
             <>
-              <span className="inline font-medium text-foreground group-hover:text-primary group-focus-visible:text-primary">
-                {name}
-              </span>
+              <GlitchText
+                text={name}
+                className="inline font-medium text-foreground group-hover:text-primary group-focus-visible:text-primary"
+              />
               <span className="ml-2 inline font-normal text-muted-foreground md:ml-4">
                 {subtitle}
               </span>

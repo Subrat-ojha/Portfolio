@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+import { GlitchToggle } from "@/components/ui/glitch-toggle";
 import { skillsConfig, skillsSectionConfig } from "@/config/skills";
 import type { SkillIcon, SkillItem } from "@/config/types";
 import { cn } from "@/lib/utils";
@@ -87,41 +91,56 @@ function SkillChip({ skill }: { skill: SkillItem }) {
 }
 
 export function Skills() {
+  const [grouped, setGrouped] = useState(true);
   const skills = enabledSkills;
   const categories = skillsSectionConfig.categories;
 
   return (
     <section className="cv-auto border-t border-dashed pt-6">
-      <h2 className="no-js-visible section-heading">
-        {skillsSectionConfig.title}
-      </h2>
-      {categories.map((category, groupIndex) => {
-        const categorySkills = skills.filter(
-          (skill) => skill.category === category.id,
-        );
+      <div className="flex items-center justify-between gap-3 border-y border-dashed bg-muted/20 px-6 py-2">
+        <h2 className="text-xl font-semibold">{skillsSectionConfig.title}</h2>
+        <GlitchToggle
+          checked={grouped}
+          onChange={setGrouped}
+          label="Grouped"
+        />
+      </div>
 
-        if (categorySkills.length === 0) return null;
+      {grouped ? (
+        categories.map((category, groupIndex) => {
+          const categorySkills = skills.filter(
+            (skill) => skill.category === category.id,
+          );
 
-        return (
-          <div
-            key={category.id}
-            className={cn(
-              "flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6 px-6 py-3.5 border-b",
-              groupIndex === categories.length - 1 ? "border-none" : "",
-            )}
-          >
-            <span className="shrink-0 w-36 font-mono text-xs tracking-wider text-muted-foreground">
-              {`0${groupIndex + 1}`.padStart(2, "0") + " " + category.label}
-            </span>
+          if (categorySkills.length === 0) return null;
 
-            <div className="flex flex-wrap gap-2 flex-1">
-              {categorySkills.map((skill) => (
-                <SkillChip key={skill.id} skill={skill} />
-              ))}
+          return (
+            <div
+              key={category.id}
+              className={cn(
+                "flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-6 px-6 py-3.5 border-b",
+                groupIndex === categories.length - 1 ? "border-none" : "",
+              )}
+            >
+              <span className="shrink-0 w-36 font-mono text-xs tracking-wider text-muted-foreground">
+                {`0${groupIndex + 1}`.padStart(2, "0") + " " + category.label}
+              </span>
+
+              <div className="flex flex-wrap gap-2 flex-1">
+                {categorySkills.map((skill) => (
+                  <SkillChip key={skill.id} skill={skill} />
+                ))}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })
+      ) : (
+        <div className="flex flex-wrap gap-2 px-6 py-4">
+          {skills.map((skill) => (
+            <SkillChip key={skill.id} skill={skill} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
