@@ -81,7 +81,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative z-20 px-6 pt-16 sm:pt-20">
+    <section className="relative z-20 px-6 pt-4 sm:pt-5">
       <CardBeam className="w-full p-4 sm:p-5">
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { About } from "@/components/landing/about";
 import { Bookshelf } from "@/components/landing/bookshelf";
+import { CardBeamBanner } from "@/components/landing/card-beam-banner";
 import { CTA } from "@/components/landing/cta";
 import { Experience } from "@/components/landing/experience";
 import { Footer } from "@/components/landing/footer";
@@ -54,6 +55,7 @@ export default function Home() {
         className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip border-x bg-background pt-0 xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
+          <CardBeamBanner />
           <Hero />
         </div>
 
