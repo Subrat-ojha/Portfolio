@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { LabViewer } from "@/components/landing/lab-viewer";
+import { VintagePhone } from "@/components/ui/vintage-phone";
 
 export const metadata: Metadata = {
   title: "UI Lab",
@@ -37,6 +39,28 @@ export default function LabPage() {
         <div className="mt-10 border-t border-dashed pt-8">
           <LabViewer />
         </div>
+
+        <Link
+          href="/lab/telephone"
+          data-phone-hover
+          className="group mt-10 flex flex-wrap items-center gap-4 rounded-2xl border border-dashed p-4 transition-colors hover:bg-muted/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring sm:flex-nowrap"
+        >
+          <VintagePhone size={56} className="shrink-0" />
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              Component study
+            </p>
+            <p className="mt-1 font-serif text-xl italic">Vintage phone</p>
+            <p className="mt-1 max-w-[52ch] text-xs leading-5 text-muted-foreground">
+              A little rotary phone for phone number rows, with a heart charm
+              and a soft ring every few seconds.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:text-foreground">
+            Open study
+            <ArrowUpRight className="size-3.5" />
+          </span>
+        </Link>
       </div>
     </main>
   );

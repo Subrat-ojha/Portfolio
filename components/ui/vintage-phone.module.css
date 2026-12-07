@@ -1,0 +1,206 @@
+.root {
+  --phone-ink: #3b3a33;
+  --phone-body: #b7d6be;
+  --phone-body-deep: #7fa98b;
+  --phone-handset: #c6e2cc;
+  --phone-cream: #fff8e9;
+  --phone-coral: #e78572;
+  --phone-gold: #e9b95b;
+
+  display: block;
+  overflow: visible;
+}
+
+.ringer {
+  transform-box: view-box;
+  transform-origin: 61px 86px;
+}
+
+.wave {
+  transform-box: view-box;
+  transform-origin: 89px 31px;
+}
+
+.sparkle {
+  transform-box: view-box;
+  transform-origin: 18.5px 32px;
+}
+
+/* A soft ring every nine seconds. Turn it off with `animated={false}`. */
+.animated .ringer {
+  animation: sway 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animated .wave {
+  animation: wave-pulse 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animated .sparkle {
+  animation: twinkle 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* A quick ring on hover, or when a parent marked with `data-phone-hover`
+   is hovered. Handy when the phone sits inside a link with the number. */
+.root:hover .ringer,
+.ringing .ringer,
+:global([data-phone-hover]:hover) .ringer,
+:global([data-phone-hover]:focus-visible) .ringer {
+  animation: burst 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.root:hover .wave,
+.ringing .wave,
+:global([data-phone-hover]:hover) .wave,
+:global([data-phone-hover]:focus-visible) .wave {
+  animation: wave-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.root:hover .sparkle,
+.ringing .sparkle,
+:global([data-phone-hover]:hover) .sparkle,
+:global([data-phone-hover]:focus-visible) .sparkle {
+  animation: twinkle-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sway {
+  0%,
+  84%,
+  94%,
+  100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(-1.7deg);
+  }
+  88% {
+    transform: rotate(1.7deg);
+  }
+  90% {
+    transform: rotate(-1.1deg);
+  }
+  92% {
+    transform: rotate(0.6deg);
+  }
+}
+
+@keyframes burst {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  14% {
+    transform: rotate(-3.2deg);
+  }
+  28% {
+    transform: rotate(3.2deg);
+  }
+  42% {
+    transform: rotate(-2.2deg);
+  }
+  56% {
+    transform: rotate(1.6deg);
+  }
+  70% {
+    transform: rotate(-0.9deg);
+  }
+  84% {
+    transform: rotate(0.4deg);
+  }
+}
+
+@keyframes wave-pulse {
+  0%,
+  84%,
+  100% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.12);
+  }
+  88% {
+    transform: scale(1);
+  }
+  90% {
+    transform: scale(1.08);
+  }
+  92% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wave-burst {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+  40% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  80% {
+    transform: scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  82%,
+  94%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1) rotate(0deg);
+  }
+  86% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  90% {
+    opacity: 0.85;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes twinkle-burst {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.3) rotate(10deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.18) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .ringer,
+  .animated .wave,
+  .animated .sparkle,
+  .root:hover .ringer,
+  .root:hover .wave,
+  .root:hover .sparkle,
+  .ringing .ringer,
+  .ringing .wave,
+  .ringing .sparkle,
+  :global([data-phone-hover]:hover) .ringer,
+  :global([data-phone-hover]:hover) .wave,
+  :global([data-phone-hover]:hover) .sparkle,
+  :global([data-phone-hover]:focus-visible) .ringer,
+  :global([data-phone-hover]:focus-visible) .wave,
+  :global([data-phone-hover]:focus-visible) .sparkle {
+    animation: none;
+  }
+}
