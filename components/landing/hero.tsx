@@ -1,6 +1,7 @@
 "use client";
 
 import { SiteSticker } from "@/components/shared/site-sticker";
+import { CardBeam } from "@/components/ui/card-beam";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { VerseText } from "@/components/verse-text";
 import { heroConfig } from "@/config/hero";
@@ -80,8 +81,8 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative z-20 space-y-4 px-6 pt-0">
-      <div className="flex flex-col items-start gap-2">
+    <section className="relative z-20 px-6 pt-16 sm:pt-20">
+      <CardBeam className="w-full p-4 sm:p-5">
         <div className="w-full min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:justify-between">
             <div className="flex min-w-0 items-center gap-1 text-xl  font-mono font-semibold tracking-wide sm:text-2xl">
@@ -192,9 +193,8 @@ export function Hero() {
               </>
             )}
           </p>
-
         </div>
-      </div>
+      </CardBeam>
 
       <audio src="/vibration.mp3" ref={vibrateAudio} loop preload="none" />
     </section>

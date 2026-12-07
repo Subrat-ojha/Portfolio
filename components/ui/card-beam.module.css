@@ -1,0 +1,137 @@
+@property --card-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(
+      130% 170% at 8% 0%,
+      color-mix(in oklab, var(--diwali-gold) 8%, transparent),
+      transparent 58%
+    ),
+    color-mix(in oklab, var(--card) 82%, var(--background));
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--background) 55%, transparent),
+    0 18px 42px -32px color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+
+/* Hairline border, painted inside the card so no extra layout box appears. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* The beam itself: a bright arc that orbits the card's hairline border. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--card-beam-angle),
+    transparent 0deg 296deg,
+    color-mix(in oklab, var(--logo-wax-amber) 16%, transparent) 316deg,
+    color-mix(in oklab, var(--logo-wax-amber) 85%, transparent) 340deg,
+    var(--logo-wax-light) 348deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: card-beam-orbit 7s linear infinite;
+  pointer-events: none;
+}
+
+/* The scanner: a blurred gold band that glides behind the content. */
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scan::before {
+  content: "";
+  position: absolute;
+  inset-block: -20%;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--logo-wax-amber) 22%, transparent) 50%,
+    transparent
+  );
+  filter: blur(6px);
+  transform: skewX(-14deg);
+  animation: card-beam-scan 9.5s var(--motion-ease-smooth) infinite;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes card-beam-orbit {
+  to {
+    --card-beam-angle: 360deg;
+  }
+}
+
+@keyframes card-beam-scan {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateX(0) skewX(-14deg);
+  }
+
+  24% {
+    opacity: 0.7;
+  }
+
+  62% {
+    opacity: 0.5;
+  }
+
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateX(420%) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::after,
+  .scan {
+    display: none;
+  }
+}

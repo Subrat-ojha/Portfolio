@@ -8,7 +8,6 @@ import { GitHubSection } from "@/components/landing/github-section";
 import { Hero } from "@/components/landing/hero";
 import { HomeProjectExplorer } from "@/components/landing/home-project-explorer";
 import { LabTeaser } from "@/components/landing/lab-teaser";
-import { ProfileBanner } from "@/components/landing/profile-banner";
 import { Skills } from "@/components/landing/skills";
 import Social from "@/components/landing/social";
 import { HomeSectionRail } from "@/components/landing/home-section-rail";
@@ -55,7 +54,6 @@ export default function Home() {
         className="relative flex min-h-dvh flex-col gap-y-4 overflow-x-clip border-x bg-background pt-0 xl:overflow-x-visible"
       >
         <div id="hero" className="bg-background scroll-mt-20">
-          <ProfileBanner />
           <Hero />
         </div>
 
